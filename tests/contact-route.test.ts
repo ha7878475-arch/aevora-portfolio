@@ -103,6 +103,7 @@ describe('contact route', () => {
     vi.mocked(sendNotificationEmail).mockResolvedValue({ ok: false, reason: 'provider_error' });
     const response = await POST(request(validPayload));
     expect(response.status).toBe(502);
+    expect((await response.json()).message).toContain('email service could not accept');
   });
 
   it('sanitizes header injection attempts before sending', async () => {
@@ -132,5 +133,14 @@ describe('contact route', () => {
     const response = await GET();
     expect(response.status).toBe(405);
     expect(response.headers.get('Allow')).toBe('POST');
+  });
+
+  it('accepts the production site origin when the env origin is different', async () => {
+    const response = await POST(request('{broken', {
+      Origin: 'https://aevora-portfolio-zeta.vercel.app'
+    }));
+
+    expect(response.status).toBe(400);
+    expect((await response.json()).message).toBe('Invalid JSON payload.');
   });
 });

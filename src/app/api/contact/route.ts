@@ -32,10 +32,11 @@ export async function POST(request: Request) {
     const origin = request.headers.get('origin');
     if (origin) {
       const configuredOrigin = new URL(env.NEXT_PUBLIC_SITE_URL ?? site.url).origin;
-      const allowedOrigins = process.env.NODE_ENV === 'development'
-        ? [configuredOrigin, ...allowedLocalOrigins]
-        : [configuredOrigin];
-      if (!allowedOrigins.includes(origin)) {
+      const allowedOrigins = new Set([configuredOrigin, new URL(site.url).origin]);
+      if (process.env.NODE_ENV === 'development') {
+        allowedLocalOrigins.forEach((localOrigin) => allowedOrigins.add(localOrigin));
+      }
+      if (!allowedOrigins.has(origin)) {
         return jsonError('FORBIDDEN', 'Origin not allowed.', 403);
       }
     }
@@ -114,7 +115,7 @@ export async function POST(request: Request) {
         projectType: userInput.projectType,
         requestId
       });
-      return jsonError('SEND_FAILED', 'Something went wrong sending your message. Please try again or email directly.', 502);
+      return jsonError('SEND_FAILED', 'The email service could not accept your message. Please try again or email directly.', 502);
     }
 
     await sendAutoReply({ name: userInput.name, email: userInput.email });

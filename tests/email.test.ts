@@ -10,7 +10,7 @@ vi.mock('@/lib/env', () => ({
   env: {
     RESEND_API_KEY: 'test-key',
     CONTACT_TO_EMAIL: 'owner@example.com',
-    CONTACT_FROM_EMAIL: 'AEVORA <hello@example.com>',
+    CONTACT_FROM_EMAIL: 'onboarding@resend.dev',
     CONTACT_AUTOREPLY: 'false'
   },
   isEmailConfigured: () => true
@@ -36,7 +36,7 @@ describe('contact email delivery', () => {
     expect(mockSend).toHaveBeenCalledWith(expect.objectContaining({
       replyTo: 'hasan@example.com',
       to: 'owner@example.com',
-      from: 'AEVORA <hello@example.com>',
+      from: 'onboarding@resend.dev',
       text: expect.stringContaining('First line\n<script>'),
       html: expect.stringContaining('&lt;script&gt;')
     }));
@@ -46,6 +46,16 @@ describe('contact email delivery', () => {
 
   it('does not report success when the provider returns an error', async () => {
     mockSend.mockResolvedValue({ data: null, error: { name: 'validation_error', message: 'private details' } });
+    await expect(sendNotificationEmail({
+      name: 'Hasan Ali',
+      email: 'hasan@example.com',
+      projectType: 'AI Agent Development',
+      message: 'This is a test message with enough characters.'
+    })).resolves.toEqual({ ok: false, reason: 'provider_error' });
+  });
+
+  it('does not report success without a Resend message ID', async () => {
+    mockSend.mockResolvedValue({ data: null, error: null });
     await expect(sendNotificationEmail({
       name: 'Hasan Ali',
       email: 'hasan@example.com',

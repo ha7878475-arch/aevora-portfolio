@@ -3,7 +3,7 @@ export const site = {
   name: 'Hasan',
   role: 'AI Developer & Automation Engineer',
   tagline: 'Intelligence, Engineered to Work.',
-  url: 'https://your-domain.com', // TODO: replace with the live site URL.
+  url: 'https://aevora-portfolio-zeta.vercel.app',
   email: 'ha7878475@gmail.com',
   profileImage: '/hasan-profile.jpg',
   availability: { show: true, text: 'Available for new projects' },

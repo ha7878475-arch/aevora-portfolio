@@ -66,8 +66,10 @@ export async function sendNotificationEmail(input: {
       tags: [{ name: 'category', value: 'contact-form' }]
     }));
 
-    if (result.error) {
-      logger('error', 'email_send_failed', { providerErrorCode: providerErrorCode(result.error) });
+    if (result.error || !result.data?.id) {
+      logger('error', 'email_send_failed', {
+        providerErrorCode: result.error ? providerErrorCode(result.error) : 'missing_message_id'
+      });
       return { ok: false as const, reason: 'provider_error' as const };
     }
 
@@ -92,8 +94,10 @@ export async function sendAutoReply(input: { name: string; email: string }) {
       text: renderAutoReplyText(input.name),
       html: renderAutoReplyHtml(input.name)
     }));
-    if (result.error) {
-      logger('warn', 'auto_reply_failed', { providerErrorCode: providerErrorCode(result.error) });
+    if (result.error || !result.data?.id) {
+      logger('warn', 'auto_reply_failed', {
+        providerErrorCode: result.error ? providerErrorCode(result.error) : 'missing_message_id'
+      });
       return { ok: false as const, reason: 'provider_error' as const };
     }
     return { ok: true as const };
