@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #FBFBFD;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #F2F2F5;
+  --text: #111114;
+  --text-muted: #6B6B76;
+  --border: rgba(17, 17, 20, 0.08);
+  --accent: #3B5BFF;
+  --accent-2: #7C6CF2;
+}
+
+html.dark {
+  --bg: #0A0A0C;
+  --bg-elevated: #141418;
+  --bg-subtle: #1B1B21;
+  --text: #F5F5F7;
+  --text-muted: #A1A1AA;
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #6C86FF;
+  --accent-2: #7C6CF2;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.6; letter-spacing: -0.01em; overflow-x: clip; }
+html, body { min-height: 100%; }
+* { box-sizing: border-box; }
+button, input, select, textarea { font: inherit; }
+img, svg { display: block; max-width: 100%; }
+a { text-decoration: none; }
+
+::selection { background: rgba(59,91,255,0.18); }
+
+h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(59,91,255,0.75); }
+
+@keyframes orb-ring-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.orb-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orb-ring-rotate 48s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
