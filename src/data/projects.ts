@@ -7,10 +7,26 @@ export type Project = {
   image?: string; // Optional local image path; the generated visual is used when omitted.
   visual: 'orbit' | 'flow' | 'chat' | 'nodes' | 'grid';
   links: { project?: string; github?: string; demo?: string };
+  caseStudyPath?: string;
+  liveDashboardUrl?: string;
   isExample: boolean;
 };
 
+export const invoiceFraudDashboardUrl = 'https://invoice-fraud-dashboard-v2-web.onrender.com/login';
+
 export const projects: Project[] = [
+  {
+    slug: 'ai-invoice-fraud-detector',
+    title: 'AI Invoice Fraud Detector',
+    category: 'AI & Finance Operations',
+    description: 'A deployed dashboard for monitoring invoice records, reviewing suspicious activity, managing human reviews, and inspecting audit history.',
+    tags: ['AI', 'Invoice Review', 'Human Review', 'Audit History'],
+    visual: 'grid',
+    links: {},
+    caseStudyPath: '/projects/ai-invoice-fraud-detector',
+    liveDashboardUrl: invoiceFraudDashboardUrl,
+    isExample: false
+  },
   {
     slug: 'custom-ai-assistant',
     title: 'Custom AI Assistant',

@@ -49,6 +49,7 @@ To send production email, create a Resend account, verify the sending domain, pu
 
 - Review `src/data/site.ts`: the current live domain and contact email are set; update LinkedIn/GitHub handles, optional profile image, availability, and editable About text as needed.
 - Replace the five example concepts in `src/data/projects.ts`, set `isExample: false` for real work, and add real project, source, demo, or image URLs.
+- The AI Invoice Fraud Detector case study is at `/projects/ai-invoice-fraud-detector`; its live dashboard URL is defined in `src/data/projects.ts`, and supplied screenshots are stored in `public/invoice-fraud-detector/`. Replace or add dashboard captures there as the Invoices and in-dashboard Fraud Alerts screenshots become available.
 - Review the toolkit labels in `src/data/toolkit.ts` for accuracy.
 - Edit contact budget choices and the success message in `src/data/site.ts`.
 - Adjust the generated social card in `src/app/opengraph-image.tsx` and the mark in `src/app/icon.svg` if desired.

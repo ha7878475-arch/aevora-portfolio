@@ -1,12 +1,13 @@
 'use client';
 
-import { ArrowRight, GitBranch, Globe } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, GitBranch, Globe } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { ProjectVisual } from '@/components/visuals/ProjectVisual';
 import { projects } from '@/data/projects';
 import { site } from '@/data/site';
-import { ProjectVisual } from '@/components/visuals/ProjectVisual';
 
 export function Projects() {
   const [activeProject, setActiveProject] = useState<(typeof projects)[number] | null>(null);
@@ -49,7 +50,7 @@ export function Projects() {
       <section id="projects" aria-labelledby="projects-heading" aria-hidden={Boolean(activeProject)} className="scroll-mt-24 bg-bg py-[clamp(5rem,10vw,9rem)]">
         <Container>
           <SectionHeading eyebrow="PROJECTS" title="Selected Work." description="Ideas transformed into intelligent digital solutions." />
-          {site.showProjectDisclaimer ? <p className="mb-8 text-sm text-text-muted">Example project concepts — replace with real projects in <span className="font-medium text-text">src/data/projects.ts</span>.</p> : null}
+          {site.showProjectDisclaimer ? <p className="mb-8 text-sm text-text-muted">Example concepts are marked as examples. Replace them with real projects in <span className="font-medium text-text">src/data/projects.ts</span>.</p> : null}
           <div className="grid gap-6 lg:grid-cols-2">
             {projects.map((project, index) => {
               const isLarge = index === 0;
@@ -69,7 +70,11 @@ export function Projects() {
                         ))}
                       </div>
                       <div className="mt-6 flex flex-wrap gap-3">
-                        {project.links.project ? (
+                        {project.caseStudyPath ? (
+                          <Link href={project.caseStudyPath} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-medium text-white hover:bg-accent/90">
+                            Explore Case Study <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                          </Link>
+                        ) : project.links.project ? (
                           <a href={project.links.project} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-medium text-white hover:bg-accent/90">View Project <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" /></a>
                         ) : (
                           <button
@@ -83,6 +88,16 @@ export function Projects() {
                             View Project <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                           </button>
                         )}
+                        {project.liveDashboardUrl ? (
+                          <a
+                            href={project.liveDashboardUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent"
+                          >
+                            Open Live Dashboard <ArrowUpRight size={16} />
+                          </a>
+                        ) : null}
                         {project.links.github ? <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium text-text"><GitBranch size={16} /> GitHub</a> : null}
                         {project.links.demo ? <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium text-text"><Globe size={16} /> Live Demo</a> : null}
                       </div>
